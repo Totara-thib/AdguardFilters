@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Activate the licence once and save the seed
-        uses: AdguardTeam/FiltersAgent/adguard-cli@v1
+        uses: AdguardTeam/FiltersAgent/adguard-cli@v1.3.1
         env:
           ADGUARD_LICENSE_KEY: ${{ secrets.ADGUARD_LICENSE_KEY }}
         with:

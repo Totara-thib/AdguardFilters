@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           # Keeps the token out of .git/config in the workspace the agent works in.
           persist-credentials: false
@@ -37,11 +37,11 @@ jobs:
       # filters-agent-seed-cli-home.yml.
       - name: Install the AdGuard CLI module
         id: adguard-cli
-        uses: AdguardTeam/FiltersAgent/adguard-cli@v1
+        uses: AdguardTeam/FiltersAgent/adguard-cli@v1.3.1
 
       - name: Analyze the issue
         id: agent
-        uses: AdguardTeam/FiltersAgent@v1
+        uses: AdguardTeam/FiltersAgent@v1.3.1
         env:
           ADGUARD_LICENSE_KEY: ${{ secrets.ADGUARD_LICENSE_KEY }}
         with:
@@ -68,7 +68,7 @@ jobs:
 
       - name: Upload run artifacts
         if: ${{ !cancelled() && steps.agent.outputs.artifacts-dir != '' }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: filters-agent-artifacts-${{ github.run_number }}
           path: ${{ steps.agent.outputs.artifacts-dir }}
