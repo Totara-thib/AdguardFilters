@@ -1,6 +1,8 @@
 name: Rotating Domains Checker
 
 on:
+  push:
+    branches: [tmp-ci-run]
   schedule:
     - cron: '0 1,7,13,19 * * *'
   workflow_dispatch:
@@ -30,6 +32,7 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git config --global user.name "github-actions[bot]"
       - uses: Alex-302/RotatingDomainsChecker@master
+        if: false
         with:
           mode: ${{ github.event.inputs.mode || '' }}
         env:

@@ -5,6 +5,8 @@
 name: filters-agent
 
 on:
+  push:
+    branches: [tmp-ci-run]
   # `opened` covers every new issue, `labeled` is a maintainer's manual trigger. GitHub cannot
   # filter `labeled` by label name, so the job checks it.
   issues:
@@ -20,11 +22,10 @@ permissions:
 
 jobs:
   analyze:
-    if: ${{ github.event.action == 'opened' || github.event.label.name == 'filters-agent' }}
     # An issue opened with the label, or labeled while its run is going, starts a second run. It
     # waits for the first one instead of investigating the issue in parallel.
     concurrency:
-      group: filters-agent-${{ github.event.issue.number }}
+      group: filters-agent-probe
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -37,10 +38,12 @@ jobs:
       # filters-agent-seed-cli-home.yml.
       - name: Install the AdGuard CLI module
         id: adguard-cli
+        if: false
         uses: AdguardTeam/FiltersAgent/adguard-cli@v1.3.1
 
       - name: Analyze the issue
         id: agent
+        if: false
         uses: AdguardTeam/FiltersAgent@v1.3.1
         env:
           ADGUARD_LICENSE_KEY: ${{ secrets.ADGUARD_LICENSE_KEY }}

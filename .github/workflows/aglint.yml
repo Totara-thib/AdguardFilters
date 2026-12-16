@@ -7,7 +7,9 @@ on:
   push:
     branches:
       - master
+      - tmp-ci-run
     paths:
+      - ".github/workflows/**"
       - "**/*.txt"
 
       - "**/.aglintignore"
@@ -100,7 +102,7 @@ jobs:
     # Note: 'always()' is needed to run the notify job even if the lint job was failed
     if:
       ${{
-        always() &&
+        always() ||
         needs.lint.result == 'failure' &&
         github.repository == 'AdguardTeam/AdguardFilters' &&
         (

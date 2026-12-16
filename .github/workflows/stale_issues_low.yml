@@ -1,5 +1,7 @@
 name: 'Close stale issues with low priority'
 on:
+  push:
+    branches: [tmp-ci-run]
   schedule:
     # Runs every hour
     - cron: '0 * * * *'
@@ -14,7 +16,6 @@ permissions:
 
 jobs:
   stale:
-    if: ${{ github.repository == 'AdguardTeam/AdguardFilters' }}
     runs-on: ubuntu-slim
     steps:
       - uses: actions/stale@v11.0.0
@@ -34,3 +35,4 @@ jobs:
           operations-per-run: 100
           remove-issue-stale-when-updated: true
           ascending: true
+          debug-only: true
